@@ -41,7 +41,7 @@
                     </span>
                     <a href="/about">PRODUCTS</a>
                     <a href="#" class="cat-name">
-                        <%= (products && products.length> 0) ? products[0].category.split('-').join(' ') : 'Category' %>
+                        <%= category ? category.split('-').join(' ') : 'Category' %>
                     </a>
                 </nav>
             </div>
@@ -50,6 +50,95 @@
         <!-- MAIN CONTENT -->
         <div class="product-section-container">
             <div class="product-content-wrapper">
+
+                <!-- SHOWCASE (Apple-style swipeable cards: data/productCatalog.json + admin-added products) -->
+                <% if (showcaseProducts && showcaseProducts.length > 0) { %>
+                    <section class="ats-showcase" aria-labelledby="ats-heading">
+                        <div class="ats-header">
+                            <div>
+                                <h2 id="ats-heading" class="ats-heading">Automatic Test Systems.
+                                    <span>Complete product, build to print or custom build.</span>
+                                </h2>
+                            </div>
+                            <div class="ats-nav">
+                                <button type="button" class="ats-nav-btn" data-ats-scroll="-1" aria-label="Previous products">&#8249;</button>
+                                <button type="button" class="ats-nav-btn" data-ats-scroll="1" aria-label="Next products">&#8250;</button>
+                            </div>
+                        </div>
+
+                        <ul class="ats-track" id="ats-track">
+                            <% showcaseProducts.forEach((item, i) => { %>
+                                <li class="ats-card">
+                                    <button type="button" class="ats-card-open" data-ats-open="ats-detail-<%= i %>"
+                                        aria-label="More about <%= item.productName %>">
+                                        <p class="ats-card-eyebrow"><%= item.tagline || 'Automatic Test System' %></p>
+                                        <h3 class="ats-card-title"><%= item.productName %></h3>
+                                        <p class="ats-card-headline"><%= item.headline || item.productDescription %></p>
+                                        <div class="ats-card-image">
+                                            <% if (item.productImagesUrl && item.productImagesUrl.length > 0) { %>
+                                                <img src="<%= item.productImagesUrl[0] %>" alt="<%= item.productName %>" loading="lazy">
+                                            <% } else { %>
+                                                <span class="ats-card-noimg">Image coming soon</span>
+                                            <% } %>
+                                        </div>
+                                        <span class="ats-card-plus" aria-hidden="true">+</span>
+                                    </button>
+                                    <div class="ats-card-links">
+                                        <button type="button" class="ats-link" data-ats-open="ats-detail-<%= i %>">Learn more <span aria-hidden="true">&#8250;</span></button>
+                                        <a class="ats-link" href="/contact">Enquire <span aria-hidden="true">&#8250;</span></a>
+                                    </div>
+                                </li>
+                            <% }) %>
+                        </ul>
+
+                        <% showcaseProducts.forEach((item, i) => { %>
+                            <dialog class="ats-detail" id="ats-detail-<%= i %>" aria-labelledby="ats-detail-title-<%= i %>">
+                                <button type="button" class="ats-detail-close" data-ats-close aria-label="Close">&#10005;</button>
+                                <div class="ats-detail-scroll">
+                                    <p class="ats-card-eyebrow"><%= item.tagline || 'Automatic Test System' %></p>
+                                    <h2 class="ats-detail-title" id="ats-detail-title-<%= i %>"><%= item.productName %></h2>
+                                    <% if (item.headline) { %>
+                                        <p class="ats-detail-headline"><%= item.headline %></p>
+                                    <% } %>
+
+                                    <% if (item.productImagesUrl && item.productImagesUrl.length > 0) { %>
+                                        <div class="ats-detail-images">
+                                            <% item.productImagesUrl.forEach(img => { %>
+                                                <img src="<%= img %>" alt="<%= item.productName %>" loading="lazy">
+                                            <% }) %>
+                                        </div>
+                                    <% } %>
+
+                                    <p class="ats-detail-desc"><%= item.productDescription %></p>
+
+                                    <% if (item.features && item.features.length > 0) { %>
+                                        <h3 class="ats-detail-heading">Key features</h3>
+                                        <ul class="ats-detail-features">
+                                            <% item.features.forEach(feature => { %>
+                                                <li><%= feature %></li>
+                                            <% }) %>
+                                        </ul>
+                                    <% } %>
+
+                                    <% if (item.industries && item.industries.length > 0) { %>
+                                        <h3 class="ats-detail-heading">Industries &amp; use cases</h3>
+                                        <div class="ats-detail-industries">
+                                            <% item.industries.forEach(industry => { %>
+                                                <div class="ats-detail-industry">
+                                                    <h4><%= industry.name %></h4>
+                                                    <p><%= industry.summary %></p>
+                                                </div>
+                                            <% }) %>
+                                        </div>
+                                    <% } %>
+
+                                    <a class="ats-detail-cta" href="/contact">Enquire about this system</a>
+                                </div>
+                            </dialog>
+                        <% }) %>
+                    </section>
+                <% } %>
+
                 <div class="products-grid">
 
                     <% if (products && products.length> 0) { %>
@@ -110,7 +199,7 @@
                             </div>
 
                             <% }) %>
-                                <% } else { %>
+                                <% } else if (!showcaseProducts || showcaseProducts.length === 0) { %>
                                     <div class="product-page-empty">No products found.</div>
                                     <% } %>
                 </div>
@@ -125,6 +214,7 @@
         <%- include('partials/footer') %>
 
             <script src="/scripts/main.js"></script>
+            <script src="/scripts/productShowcase.js"></script>
 </body>
 
 </html>

@@ -33,6 +33,7 @@ This is a server-rendered Express 5 + EJS marketing site for eMechanicz, with a 
 - **Views**: `views/*.ejs` are public pages and include `views/partials/*` (navbar, footer and others). Admin pages are in `views/adminPages/`, with partials in `views/partials/admin/`.
 - **Client JS** (`public/scripts/*.js`): vanilla JS that calls the `/api/*` endpoints with `fetch`. The admin dashboards upload and delete content this way. `main.js` posts the contact form to `/api/send-email`.
 - **Static data**: the services catalog is `public/services.json`. `webSiteRoute` reads it from disk on each request and filters it by `category` for `/services/:id`.
+- **Product catalog and showcase**: `data/productCatalog.json` holds detailed catalog products: headline, features and per-industry use cases. They are kept in code, not in MongoDB, so they can't be edited from the admin dashboard. For categories in `SHOWCASE_CATEGORIES` (in `webSiteRoute.js`, currently `automatic-test-fixtures`), `/products/:id` merges catalog items and admin-added database products into Apple-style swipeable cards. Each card opens a `<dialog>` detail sheet. The cards are driven by `public/scripts/productShowcase.js` and styled under `.ats-*` in `main.css`. Other categories keep the original fixed-height grid.
 
 ### Data storage
 

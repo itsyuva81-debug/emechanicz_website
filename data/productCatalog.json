@@ -1,0 +1,72 @@
+[
+    {
+        "category": "automatic-test-fixtures",
+        "productName": "Electrical Charger Test System",
+        "headline": "Test two chargers at once. Roll it to any line.",
+        "tagline": "Automatic Test System",
+        "productDescription": "A mobile, operator-friendly automatic test station for end-of-line testing of electrical chargers. Dual test fixtures let two units be loaded and tested side by side, while a large overhead display guides the operator and shows live pass/fail results.",
+        "productImagesUrl": [
+            "/ProductImages/ate-electrical-charger-test-system.png"
+        ],
+        "features": [
+            "Dual-nest test fixture for testing two chargers side by side",
+            "Large overhead display for test guidance and live pass/fail results",
+            "Mobile cart on lockable castors, easy to move between lines",
+            "Enclosed instrument bay with a slide-out keyboard tray",
+            "Custom-built to your product, test plan and production volume"
+        ],
+        "industries": [
+            {
+                "name": "EV & battery chargers",
+                "summary": "End-of-line functional testing of EV, on-board and battery chargers, checking output voltage and current, charging behaviour and protections before shipment."
+            },
+            {
+                "name": "Solar & renewable energy",
+                "summary": "Verifies chargers and power modules used in solar home systems and energy storage, so every unit meets its rated output in the field."
+            },
+            {
+                "name": "Automotive & consumer electronics",
+                "summary": "High-throughput testing of adapters, SMPS and automotive power electronics, with a repeatable sequence that minimises operator error."
+            },
+            {
+                "name": "Industrial, telecom & railway",
+                "summary": "Validates industrial power supplies, telecom rectifiers and railway power units against your specification, with test results logged for traceability."
+            }
+        ]
+    },
+    {
+        "category": "automatic-test-fixtures",
+        "productName": "Solar Inverter Test System",
+        "headline": "One-click final test. Every result traced.",
+        "tagline": "Automatic Test System",
+        "productDescription": "A cabinet-style automatic final test system for solar inverters and charge controllers. Programmable power sources and loads are built into the rack, and custom test software runs the full final-test sequence with one click, logging every result by serial number.",
+        "productImagesUrl": [
+            "/ProductImages/ate-solar-inverter-test-system.png"
+        ],
+        "features": [
+            "Fully automated final-test sequence with operator prompts and pass/fail reporting",
+            "Rack-mounted programmable power supplies, electronic loads and measurement instruments",
+            "Results logged by model, serial number, work order and operator for full traceability",
+            "Safety built in: fixture interlock, unit-engaged sensing, emergency stop and status tower light",
+            "Monitor on an articulated arm, with the test fixture mounted on top of the cabinet"
+        ],
+        "industries": [
+            {
+                "name": "Solar & renewable energy",
+                "summary": "Final testing of solar inverters and MPPT charge controllers, covering PV input range, battery charging calibration and auxiliary outputs, before units ship."
+            },
+            {
+                "name": "EV & battery chargers",
+                "summary": "The same platform tests DC-DC converters, battery chargers and energy-storage power electronics that need precise source and load control."
+            },
+            {
+                "name": "Automotive & consumer electronics",
+                "summary": "Automated testing of automotive inverters and consumer power electronics, with calibration steps and data logging built into the sequence."
+            },
+            {
+                "name": "Industrial, telecom & railway",
+                "summary": "Final testing of UPS, telecom power systems and railway inverters, giving consistent and auditable results on high-mix production lines."
+            }
+        ]
+    }
+]

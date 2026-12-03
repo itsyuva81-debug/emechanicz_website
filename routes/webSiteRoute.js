@@ -28,6 +28,12 @@ function getServicesData() {
     return JSON.parse(servicesJson);
 }
 
+// Catalog products kept in code (not the database), shown as detailed cards
+function getCatalogData() {
+    const catalogPath = path.join(__dirname, '../data/productCatalog.json');
+    return JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+}
+
 
 // Products
 router.get('/products/:id', async (req, res) => {
@@ -35,9 +41,28 @@ router.get('/products/:id', async (req, res) => {
         const category = req.params.id;
 
         const filteredProducts = await findAll('Products', { category: category });
-        // console.log(filteredProducts);
+        const catalogProducts = getCatalogData().filter((item) => item.category === category);
+
+        // Categories shown as swipeable showcase cards (catalog + admin-added products together)
+        const SHOWCASE_CATEGORIES = ['automatic-test-fixtures'];
+        if (SHOWCASE_CATEGORIES.includes(category)) {
+            const showcaseProducts = [
+                ...catalogProducts,
+                ...filteredProducts.map((p) => ({
+                    productName: p.productName,
+                    productDescription: p.productDescription,
+                    productImagesUrl: p.productImagesUrl || [],
+                    features: [],
+                    industries: [],
+                })),
+            ];
+            return res.render('products', { products: [], showcaseProducts, category });
+        }
+
         res.render('products', {
             products: filteredProducts,
+            showcaseProducts: catalogProducts,
+            category,
         });
 
     } catch (error) {
