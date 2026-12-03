@@ -1,0 +1,61 @@
+<!-- PORTFOLIO : https://www.ankith.dev -->
+<!-- MADE WITH 💖 ANKITH ( https://www.instagram.com/itz.ankith.sharma ) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/x-icon" href="/Images/logo.png">
+    <link rel="shortcut icon" href="/Images/logo.png" type="image/x-icon">
+
+    <title>Gallery - Emechanicz Test Solutions Pvt Ltd</title>
+
+    <!-- GOOGLE SEARCH ROBOTS  -->
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="robots" content="noarchive">
+    <meta name="google" content="nositelinkssearchbox">
+    <meta name="google" content="notranslate">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="robots" content="max-snippet:-1">
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+    <%- include('partials/navbar') %>
+
+        <!-- BREADCRUM -->
+        <section class="bread-crum-section">
+            <div class="bread-crum-content">
+                <h1>Gallery</h1>
+                <nav class="breadcrumb-links">
+                    <a href="/">HOME</a>
+                    <span>
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 17L17 7M17 7H8M17 7V16" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                        </svg>
+                    </span>
+                    <a href="/about">PRODUCTS GALLERY</a>
+                </nav>
+            </div>
+        </section>
+
+
+        <!-- MAIN -->
+        <div class="studio-image-gallery-container">
+            <%- include('partials/gallery') %>
+        </div>
+
+        <%- include('partials/footer') %>
+
+
+            <script src="/scripts/main.js"></script>
+            <script src="/scripts/adminMain.js"></script>
+</body>
+
+</html>

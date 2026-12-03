@@ -1,0 +1,63 @@
+<div class="upload-fixture-container">
+    <div class="fixture-row-1">
+        <div class="head-col">
+            <h1>
+                <h1>
+                    <%= fixtures.length %>
+                </h1>
+            </h1>
+            <p>Total Fixtures</p>
+        </div>
+        <div class="head-col">
+            <button id="addImageBtn">Add Fixture</button>
+        </div>
+    </div>
+
+    <!-- RENDER IMAGES UPLOADED -->
+    <div class="row-2">
+
+    </div>
+</div>
+
+
+
+<!-- MODAL -->
+<div class="dashboard-modal-ovelay upload-fixture-modal" id="dashboard-modal-ovelay">
+
+    <div class="btn">
+        <button id="closeModalBtn" style="margin-top: -2em;">X</button>
+    </div>
+
+    <!-- STATUS -->
+    <div class="upload-status">
+        <div class="upload-message-container" id="upload-message-container">
+            <p id="upload-message"></p>
+        </div>
+    </div>
+
+    <div class="modal-card">
+        <h1>Upload &nbsp;Fixture</h1>
+
+        <form id="uploadFixture" enctype="multipart/form-data">
+            <input type="file" name="fixtureFile" id="fixtureFile" accept="application/pdf" required>
+
+            <select name="industryType">
+                <option value="" disabled selected hidden>Select Industry Type</option>
+                <option value="aerospace">Aerospace</option>
+                <option value="electronics">Electronics</option>
+                <option value="automotive">Automotive</option>
+                <option value="transportation">Transportation</option>
+                <option value="telecomunication">Telecomuniation</option>
+                <option value="engineering-services">Engineering Services</option>
+                <option value="energy-utilities">Energy & Utility</option>
+                <option value="defence-security">Defence & Security</option>
+                <option value="industrial-automation">Industrial Automation</option>
+            </select>
+
+            <input type="text" name="fixtureTitle" placeholder="Fixture title" required>
+            <input type="text" name="fixtureDescription" placeholder="Fixture description" required>
+            <button type="submit" id="uploadBtn">Upload Fixture</button>
+        </form>
+
+    </div>
+</div>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Emechanicz | ADMIN </title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+    <!-- MAIN -->
+    <div class="warning-container">
+        <h1>ACCESS RESTRICTED</h1>
+        <p>Our administrative tools require a desktop class browser environment for full functionality. Mobile and
+            tablet access is currently restricted. Please log in from a desktop workstation to continue.</p>
+    </div>
+
+    <main class="admin-container">
+        <div class="admin-login">
+
+            <!-- LOGO -->
+            <center> <img src="/Images/logo.jpg" alt=""></center>
+
+            <!-- ALERT CONTAINER -->
+            <div class="alert-container" id="alertContainer">
+                <p id="alertContent"></p>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div class="login-form">
+                <form action="" id="loginForm">
+                    <input type="text" placeholder="UID" name="uid" required>
+                    <div class="password-container">
+                        <input type="password" placeholder="Password" name="password" id="passwordInput" required>
+                        <button type="button" class="password-toggle-btn" id="passwordToggle">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"></circle>
+                            </svg>
+                            <svg class="eye-off-icon" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round"></path>
+                                <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button class="primary-btn form-btn" type="submit">
+                        Login
+                        <span class="icon">
+                            <span class="icon-slide">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                            </span>
+                        </span>
+                    </button>
+
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="/scripts/adminLogin.js"></script>
+</body>
+
+</html>

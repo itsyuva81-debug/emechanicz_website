@@ -1,0 +1,133 @@
+<!-- PORTFOLIO : https://www.ankith.dev -->
+<!-- MADE WITH 💖 ANKITH ( https://www.instagram.com/itz.ankith.sharma ) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/x-icon" href="/Images/logo.png">
+    <link rel="shortcut icon" href="/Images/logo.png" type="image/x-icon">
+    
+    <title>Services - Emechanicz Test Solutions Pvt Ltd</title>
+
+    <!-- GOOGLE SEARCH ROBOTS  -->
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="robots" content="noarchive">
+    <meta name="google" content="nositelinkssearchbox">
+    <meta name="google" content="notranslate">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="robots" content="max-snippet:-1">
+
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+    <%- include('partials/navbar') %>
+
+        <!-- BREADCRUM -->
+        <section class="bread-crum-section">
+            <div class="bread-crum-content">
+                <h1>Our Services</h1>
+                <nav class="breadcrumb-links">
+                    <a href="/">HOME</a>
+                    <span>
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 17L17 7M17 7H8M17 7V16" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                        </svg>
+                    </span>
+                    <a href="/services">SERVICES</a>
+                    <a href="#" class="cat-name">
+                        <%= category ? category.split('-').join(' ') : ' Category' %>
+                    </a>
+                </nav>
+            </div>
+        </section>
+
+
+
+        <!-- MAIN CONTENT -->
+        <div class="product-section-container">
+            <div class="product-content-wrapper">
+                <div class="products-grid">
+
+                    <% if (services && services.length> 0) { %>
+                        <% services.forEach(service=> { %>
+
+                            <div class="product-page-card">
+
+                                <div class="product-page-image-section">
+                                    <div class="product-page-slider-container">
+
+                                        <% if (service.images && service.images.length> 1) { %>
+                                            <div class="desktop-nav">
+                                                <button class="slider-btn prev"
+                                                    onclick="moveSlider(this, -1)">&#10094;</button>
+                                                <button class="slider-btn next"
+                                                    onclick="moveSlider(this, 1)">&#10095;</button>
+                                            </div>
+                                            <% } %>
+
+                                                <div class="product-page-slider">
+
+                                                    <% if (service.images && service.images.length> 0) { %>
+
+                                                        <% service.images.forEach((img)=> { %>
+                                                            <div class="product-page-slide">
+                                                                <img src="<%= img %>" alt="<%= service.name %>">
+                                                            </div>
+                                                            <% }) %>
+
+                                                                <% } else { %>
+
+                                                                    <div class="product-page-no-image">
+                                                                        <span>No Image Available</span>
+                                                                    </div>
+
+                                                                    <% } %>
+
+                                                </div>
+
+                                                <% if (service.images && service.images.length> 1) { %>
+                                                    <div class="slider-status">
+                                                        <% service.images.forEach((_, i)=> { %>
+                                                            <span class="dot <%= i === 0 ? 'active' : '' %>"></span>
+                                                            <% }) %>
+                                                    </div>
+                                                    <% } %>
+
+                                    </div>
+                                </div>
+
+                                <div class="product-page-text-content">
+                                    <h2 class="product-page-name">
+                                        <%= service.name %>
+                                    </h2>
+                                    <p class="product-page-short-desc">
+                                        <%= service.description || 'Service details coming soon.' %>
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <% }) %>
+                                <% } else { %>
+                                    <div class="product-page-empty">No services found.</div>
+                                    <% } %>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Footer -->
+        <%- include('partials/footer') %>
+
+            <script src="/scripts/main.js"></script>
+
+</body>
+
+</html>

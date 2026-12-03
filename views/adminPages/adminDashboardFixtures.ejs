@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emechanicz | Dashboard | Fixture</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body class="admin-page">
+
+    <!-- NAVBAR -->
+    <%- include('../partials/admin/navbar') %>
+
+    <!-- UPLOAD FIXTURE ACTION BTN -->
+    <%- include('../partials/admin/uploadFixtures') %>
+
+    <!-- MAIN -->
+    <div class="studio-container">
+        <header class="studio-header">
+            <h1></h1>
+            <div class="filter-container">
+                <select id="industryFilter" class="modern-select">
+                    <option value="all">All Industry Fixtures</option>
+                    <option value="aerospace">Aerospace</option>
+                    <option value="automotive">Automotive</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="engineering-services">Engineering Services</option>
+                    <option value="energy-utilities">Energy & Utility</option>
+                    <option value="defence-security">Defence & Security</option>
+                    <option value="industrial-automation">Industrial Automation</option>
+                    <option value="transportation">Transportation</option>
+                    <option value="telecomunication">Telecomuniation</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="fixture-grid admin-fixture-grid">
+            <% fixtures.forEach(fixture=> { %>
+                <div class="glass-card"
+                    data-industry="<%= (fixture.industryType) ? fixture.industryType.toLowerCase() : 'uncategorized' %>">
+
+                    <button class="admin-delete-action"
+                        onclick="handleDeleteFixture('<%= fixture._id %>', '<%= fixture.fixtureURL %>')">
+                        DELETE
+                    </button>
+
+                    <div class="card-inner">
+                        <div class="card-top">
+                            <div class="visual-badge">
+                                <div class="pdf-blob">PDF</div>
+                            </div>
+
+                            <span class="industry-chip">
+                                <%= fixture.industryType || 'General' %>
+                            </span>
+                        </div>
+
+                        <div class="card-main">
+                            <h3 class="fixture-name">
+                                <%= fixture.fixtureTitle %>
+                            </h3>
+                            <p class="fixture-desc">
+                                <%= fixture.fixtureDescription %>
+                            </p>
+                        </div>
+
+                        <div class="card-footer">
+                            <a href="<%= fixture.fixtureURL %>" target="_blank" class="glass-btn">
+                                <span>Preview Fixture</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <% }) %>
+        </div>
+    </div>
+
+    <!-- DELETE OVERLAY -->
+    <div id="deleteOverlay" class="delete-overlay">
+        <div class="loader-box">
+            <div class="spinner"></div>
+            <p id="deleteOverlayContent">Deleting fixtures . . .</p>
+        </div>
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script src="/scripts/adminMain.js"></script>
+    <script src="/scripts/adminFixture.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const industryFilter = document.getElementById('industryFilter');
+            const cards = document.querySelectorAll('.glass-card');
+
+            // Modern Filter Logic
+            industryFilter.addEventListener('change', (e) => {
+                const selectedValue = e.target.value.toLowerCase();
+
+                cards.forEach(card => {
+                    const cardIndustry = card.getAttribute('data-industry');
+
+                    if (selectedValue === 'all' || cardIndustry === selectedValue) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeIn 0.5s ease forwards';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

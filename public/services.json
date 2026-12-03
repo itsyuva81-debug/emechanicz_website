@@ -1,0 +1,106 @@
+[
+    {
+        "category": "cad-design",
+        "name": "2D Designing",
+        "description": "We offer precision 2D CAD designs for custom test fixtures and manufacturing layouts.",
+        "images": [
+            "https://i.ibb.co/hRr27FrY/3-s2-0-B0080429939000371-gr8.jpg"
+        ]
+    },
+    {
+        "category": "cad-design",
+        "name": "3D Designing",
+        "description": "We offer detailed 3D designs for fixture development and assembly visualization.",
+        "images": [
+            "https://i.ibb.co/fVwtD3fV/Bremszangen-CAD.jpg"
+        ]
+    },
+    {
+        "category": "cad-design",
+        "name": "Simulation",
+        "description": "We offer simulation services to improve fixture performance and reliability.",
+        "images": [
+            "https://i.ibb.co/93GjtTz5/images.jpg"
+        ]
+    },
+    {
+        "category": "rental-equipment",
+        "name": "Agilent i3070 (2)",
+        "description": "We offer Agilent i3070 systems for testing and production support.",
+        "images": [
+            "https://i.ibb.co/39h1HVTj/In-circuit-test-programming-services-Keysight-Agilent-3070-452x452-No-BG.png"
+        ]
+    },
+    {
+        "category": "rental-equipment",
+        "name": "Instruments",
+        "description": "We offer testing instruments for industrial and fixture applications.",
+        "images": [
+            "https://i.ibb.co/8gBqh2BP/Genrad-HDG-hold-down-gate-ICT-Test-fixture.jpg"
+        ]
+    },
+    {
+        "category": "program-test-software",
+        "name": "Lab View",
+        "description": "We offer LabVIEW-based solutions for automated testing and control systems.",
+        "images": [
+            "https://i.ibb.co/TB0cb6Sz/2459561-NI-Lab-VIEW-twitter-image.jpg"
+        ]
+    },
+    {
+        "category": "program-test-software",
+        "name": "Python",
+        "description": "We offer Python-based solutions for test automation and data processing.",
+        "images": [
+            "https://i.ibb.co/b5Z5RMwL/python-logo.png"
+        ]
+    },
+    {
+        "category": "wire-harness",
+        "name": "Soldring",
+        "description": "We offer reliable soldering services for electronic and fixture assemblies.",
+        "images": [
+            "https://i.ibb.co/C3MKTdZM/Gemini-Generated-Image-ni6qcgni6qcgni6q.png"
+        ]
+    },
+    {
+        "category": "wire-harness",
+        "name": "Wire Harness",
+        "description": "We offer custom wire harness solutions for industrial and testing systems.",
+        "images": [
+            "https://i.ibb.co/DPHHZ26H/electric-cable-harness-500x500.png"
+        ]
+    },
+    {
+        "category": "wire-harness",
+        "name": "Cremping",
+        "description": "We offer precise crimping services for secure electrical connections.",
+        "images": [
+            "https://i.ibb.co/7xRSg74g/2163-crimp-circle-350.png"
+        ]
+    },
+    {
+        "category": "wire-harness",
+        "name": "SMD Components Soldring",
+        "description": "We offer SMD component soldering for reliable PCB assemblies.",
+        "images": [
+            "https://i.ibb.co/pr0mZ3XV/pngtree-assortment-of-electronic-parts-in-3d-vector-graphic-vector-png-image-26373950.png"
+        ]
+    },
+    {
+        "category": "wire-harness",
+        "name": "Wire Wrapping",
+        "description": "We offer professional wire wrapping for clean and durable connections.",
+        "images": [
+            "https://cdn.cs.1worldsync.com/57/f0/57f00408-7baa-448a-b853-af0267a51051.jpg"
+        ]
+    },
+    {
+        "category": "maintenance-repair",
+        "name": "Man Power Supply",
+        "description": "We offer skilled manpower support for fixture assembly and maintenance.",
+        "images": [
+            "https://i.ibb.co/LyXCdwF/Gemini-Generated-Image-i7claji7claji7cl.png"
+        ]
+    }
+]

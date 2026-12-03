@@ -1,0 +1,405 @@
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+
+        <a href="/" class="nav-logo">
+            <img src="/Images/logo.jpg" alt="">
+        </a>
+
+        <!-- DESKTOP -->
+        <ul class="nav-links" id="navLinks">
+
+            <li class="nav-item">
+                <a href="/" class="nav-link">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="/about" class="nav-link">About</a>
+            </li>
+
+            <!-- DESKTOP PRODUCTS -->
+            <li class="nav-item has-dropdown" id="productsMenu">
+
+                <button class="nav-link nav-btn" aria-expanded="false" aria-haspopup="true">
+                    Products
+                    <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <path d="M4 6l4 4 4-4" />
+                    </svg>
+                </button>
+
+                <!-- PRODUCTS MEGA MENU -->
+                <div class="mega-menu mega-menu--fullwidth" role="region" aria-label="Products menu">
+                    <div class="products-mega-inner">
+
+                        <!-- LEFT : BANNER -->
+                        <div class="products-image-panel">
+                            <img src="/Images/image-1.png" alt="Products Banner" class="panel-image"
+                                onerror="this.style.display='none'">
+                        </div>
+
+                        <!-- RIGHT : LINKS -->
+                        <div class="products-grid-panel">
+                            <p class="mega-label">Our Products</p>
+                            <div class="products-grid">
+
+                                <div class="product-card">
+                                    <div class="product-card__text"
+                                        onclick="window.location.href='/products/functional-test-fixtures'">
+                                        <p class="product-card__name">Functional Test Fixtures</p>
+                                        <p class="product-card__desc">Custom functional fixtures engineered to verify
+                                            your PCBs perform flawlessly under real-world operating conditions.</p>
+                                    </div>
+                                </div>
+
+                                <div class="product-card">
+                                    <div class="product-card__text"
+                                        onclick="window.location.href='/products/ict-fixtures'">
+                                        <p class="product-card__name">ICT Fixtures</p>
+                                        <p class="product-card__desc">Precision ICT fixtures engineered for high-speed,
+                                            unpowered component verification in high-volume production.</p>
+                                    </div>
+                                </div>
+
+                                <div class="product-card">
+                                    <div class="product-card__text"
+                                        onclick="window.location.href='/products/automatic-test-fixtures'">
+                                        <p class="product-card__name">Automatic Test Equipment</p>
+                                        <p class="product-card__desc">Custom ATE solutions engineered for seamless
+                                            integration and high-throughput, repeatable PCB testing.</p>
+                                    </div>
+                                </div>
+
+                                <div class="product-card">
+                                    <div class="product-card__text"
+                                        onclick="window.location.href='/products/customized-test-solutions'">
+                                        <p class="product-card__name">Customized Test Solutions & <br> Enclosures</p>
+                                        <p class="product-card__desc">Custom solutions for testing featuring breakout
+                                            and load boxes, rugged enclosures, ESD protection, and precision cable
+                                            assemblies.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="product-card">
+                                    <div class="product-card__text" onclick="window.location.href='/products/panels'">
+                                        <p class="product-card__name">Panels </p>
+                                        <p class="product-card__desc">Comprehensive fixture solutions covering manual,
+                                            pneumatic, vacuum, and RF designs, including ICT, functional, and custom
+                                            specialties.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="product-card">
+                                    <!-- <button class="secondary-btn" onclick="window.location.href='/products'">
+                                        Explore Products
+                                        <span class="icon">
+                                            <span class="icon-slide">
+                                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    </path>
+                                                </svg>
+                                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    </path>
+                                                </svg>
+                                            </span>
+                                        </span>
+                                    </button> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+            <!-- SERVICE MEGA MENU -->
+            <li class="nav-item has-dropdown" id="servicesMenu">
+
+                <button class="nav-link nav-btn" aria-expanded="false" aria-haspopup="true">
+                    Services
+                    <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <path d="M4 6l4 4 4-4" />
+                    </svg>
+                </button>
+
+                <div class="mega-menu mega-menu--fullwidth" role="region" aria-label="Products menu">
+                    <div class="products-mega-inner">
+
+                        <!-- LEFT : BANNER -->
+                        <div class="products-image-panel service-image-panel">
+                            <img src="/Images/image-2.png" alt="Products Banner" class="panel-image"
+                                onerror="this.style.display='none'">
+                        </div>
+
+                        <!-- RIGHT : LINKS -->
+                        <div class="products-grid-panel">
+                            <p class="mega-label">Our Services</p>
+                            <div class="products-grid">
+
+                                <div class="product-card">
+                                    <div class="product-card__text"
+                                        onclick="window.location.href='/services/cad-design'">
+                                        <p class="product-card__name">CAD Design Services</p>
+                                        <p class="product-card__desc">Our engineers collaborate with your team to design
+                                            a tailored PCB test fixture or system, backed by detailed documentation and
+                                            pre-production reviews.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="product-card">
+                                    <div class="product-card__text"
+                                        onclick="window.location.href='/services/rental-equipment'">
+                                        <p class="product-card__name">Rental Equipment</p>
+                                        <p class="product-card__desc">We offer flexible rental options on select test
+                                            equipment for short-term needs, pilot projects, evaluation purposes, and
+                                            quick deployment requirements.
+
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="product-card">
+                                    <div class="product-card__text"
+                                        onclick="window.location.href='/services/program-test-software'">
+                                        <p class="product-card__name">Program/Test Software Services</p>
+                                        <p class="product-card__desc">We develop software-driven test programs for
+                                            functional and automated testers, ensuring accurate, efficient, and
+                                            easy-to-maintain test routines.
+
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="product-card">
+                                    <div class="product-card__text"
+                                        onclick="window.location.href='/services/wire-harness'">
+                                        <p class="product-card__name">Wire Harness Design & Production </p>
+                                        <p class="product-card__desc">
+                                            We manufacture precision wire harnesses and cable
+                                            assemblies for test equipment and electronic systems. Built with the right
+                                            connectors, gauges, and routing for reliable signal integrity.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="product-card">
+                                    <div class="product-card__text"
+                                        onclick="window.location.href='/services/maintenance-repair'">
+                                        <p class="product-card__name">Maintenance & Repair Services</p>
+                                        <p class="product-card__desc">
+                                            We provide complete maintenance support to keep
+                                            your test equipment and fixtures running at peak performance, with
+                                            quick-response diagnostics, repairs, and preventive care.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="product-card">
+                                    <button class="secondary-btn" onclick="window.location.href='/contact'">
+                                        Request Service
+                                        <span class="icon">
+                                            <span class="icon-slide">
+                                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    </path>
+                                                </svg>
+                                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    </path>
+                                                </svg>
+                                            </span>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="nav-item">
+                <a href="/contact" class="nav-link">Contact us</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="/studio" class="nav-link">Studio</a>
+            </li>
+
+        </ul>
+
+        <!-- CTA BTN : QUOTATION BTN-->
+        <button class="primary-btn mega-nav-quotation-btn" onclick="window.location.href='/contact'">
+            Get Quotation
+            <span class="icon">
+                <span class="icon-slide">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </span>
+            </span>
+        </button>
+
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+
+    </div>
+</nav>
+
+
+
+
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul class="mobile-nav-list">
+
+        <li><a href="/" class="mobile-link">Home</a></li>
+        <li><a href="/about" class="mobile-link">About</a></li>
+
+        <!-- Mobile Products -->
+        <li>
+            <button class="mobile-dropdown-toggle" id="mobProducts" aria-expanded="false">
+                Products
+                <svg class="mob-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+            </button>
+            <div class="mobile-sub" id="mobProductsSub" aria-hidden="true">
+                <div class="mobile-sub-grid">
+                    <a href="/products/functional-test-fixtures" class="mobile-sub-item">
+                        <div class="mob-sub-title">Functional Test Fixtures</div>
+                        <div class="mob-sub-desc">
+                            Custom functional fixtures engineered to verify
+                            your PCBs perform flawlessly under real-world operating conditions.
+                        </div>
+                    </a>
+                    <a href="/products/ict-fixtures" class="mobile-sub-item">
+                        <div class="mob-sub-title">ICT Fixtures</div>
+                        <div class="mob-sub-desc">
+                            Precision ICT fixtures engineered for high-speed,
+                            unpowered component verification in high-volume production.
+                        </div>
+                    </a>
+                    <a href="/products/automatic-test-fixtures" class="mobile-sub-item">
+                        <div class="mob-sub-title">Automatic Test Equipment</div>
+                        <div class="mob-sub-desc">
+                            Custom ATE solutions engineered for seamless
+                            integration and high-throughput, repeatable PCB testing.
+                        </div>
+                    </a>
+                    <a href="/products/customized-test-solutions" class="mobile-sub-item">
+                        <div class="mob-sub-title">Customized Test Solutions &amp; Enclosures</div>
+                        <div class="mob-sub-desc">
+                            Custom solutions for testing featuring breakout
+                            and load boxes, rugged enclosures, ESD protection, and precision cable
+                            assemblies.
+                        </div>
+                    </a>
+                    <a href="/products/panels" class="mobile-sub-item">
+                        <div class="mob-sub-title">Panels</div>
+                        <div class="mob-sub-desc">Comprehensive fixture solutions covering manual,
+                            pneumatic, vacuum, and RF designs, including ICT, functional, and custom
+                            specialties.</div>
+                    </a>
+                </div>
+            </div>
+        </li>
+
+        <!-- Mobile Services -->
+        <li>
+            <button class="mobile-dropdown-toggle" id="mobServices" aria-expanded="false">
+                Services
+                <svg class="mob-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+            </button>
+            <div class="mobile-sub" id="mobServicesSub" aria-hidden="true">
+                <div class="mobile-sub-grid">
+                    <a href="/services/cad-design" class="mobile-sub-item">
+                        <div class="mob-sub-title">CAD Design Services</div>
+                        <div class="mob-sub-desc">
+                            Our engineers collaborate with your team to design a tailored PCB test fixture or system,
+                            backed by detailed documentation and
+                            pre-production reviews.
+                        </div>
+                    </a>
+                    <a href="/services/rental-equipment" class="mobile-sub-item">
+                        <div class="mob-sub-title">Rental Equipment</div>
+                        <div class="mob-sub-desc">
+                            We offer flexible rental options on select test equipment for short-term needs, pilot
+                            projects, evaluation purposes, and
+                            quick deployment requirements.
+                        </div>
+                    </a>
+                    <a href="/services/program-test-software" class="mobile-sub-item">
+                        <div class="mob-sub-title">Program/Test Software Services</div>
+                        <div class="mob-sub-desc">
+                            We develop software-driven test programs for
+                            functional and automated testers, ensuring accurate, efficient, and easy-to-maintain test
+                            routines.
+                        </div>
+                    </a>
+                    <a href="/services/wire-harness" class="mobile-sub-item">
+                        <div class="mob-sub-title">Wire Harness Design &amp; Production</div>
+                        <div class="mob-sub-desc">
+                            We manufacture precision wire harnesses and cable
+                            assemblies for test equipment and electronic systems. Built with the right connectors,
+                            gauges, and routing for reliable signal integrity.
+                        </div>
+                    </a>
+                    <a href="/services/maintenance-repair" class="mobile-sub-item">
+                        <div class="mob-sub-title">Maintenance &amp; Repair Services</div>
+                        <div class="mob-sub-desc">
+                            We provide complete maintenance support to keep
+                            your test equipment and fixtures running at peak performance, with
+                            quick-response diagnostics, repairs, and preventive care.
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </li>
+
+        <li><a href="/contact" class="mobile-link">Contact us</a></li>
+        <li><a href="/studio" class="mobile-link">Studio</a></li>
+
+    </ul>
+
+    <div class="mobile-cta">
+        <button class="primary-btn" onclick="window.location.href='/contact'">
+            Get Quotation
+            <span class="icon">
+                <span class="icon-slide">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </span>
+            </span>
+        </button>
+    </div>
+</div>

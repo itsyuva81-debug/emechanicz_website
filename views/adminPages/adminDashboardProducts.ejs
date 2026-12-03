@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emechanicz | Dashboard | Products</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body class="admin-page">
+
+    <!-- NAVBAR -->
+    <%- include('../partials/admin/navbar') %>
+
+
+        <!-- MAIN -->
+        <div class="add-image-container admin-product-header">
+            <div class="row-1">
+                <div class="head-col">
+                    <h1>
+                        <%= products.length %>
+                    </h1>
+                    <p>Total Products</p>
+                </div>
+                <div class="head-col">
+                    <button id="addImageBtn">Add Product</button>
+                </div>
+            </div>
+
+            <!-- CATEGORY FILTER -->
+            <div class="row-1 product-filter-row">
+                <div></div>
+                <div class="head-col">
+                    <select id="categoryFilter" class="modern-select">
+                        <option value="all">All Product Categories</option>
+                        <option value="functional-test-fixtures">Functional Test Fixture</option>
+                        <option value="ict-fixtures">ICT Fixture</option>
+                        <option value="automatic-test-fixtures">Automatic Test Fixture</option>
+                        <option value="customized-test-solutions">Customized Test Solution & Enclousures</option>
+                        <option value="panels">Panels</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- RENDER IMAGES UPLOADED -->
+            <div class="row-2 admin-products-grid">
+                <% if (products && products.length> 0) { %>
+                    <% products.forEach(product=> { %>
+
+                        <div class="product-page-card admin-product-card" data-category="<%= product.category %>">
+
+                            <div class="admin-product-overlay">
+                                <button class="admin-delete-btn"
+                                    onclick="handleDeleteProduct('<%= product._id %>', '<%= JSON.stringify(product.productImagesUrl) %>')">
+                                    DELETE
+                                </button>
+                            </div>
+
+                            <div class="product-page-image-section">
+                                <div class="product-page-slider-container">
+
+                                    <div class="desktop-nav">
+                                        <button class="slider-btn prev" onclick="moveSlider(this, -1)">&#10094;</button>
+                                        <button class="slider-btn next" onclick="moveSlider(this, 1)">&#10095;</button>
+                                    </div>
+
+                                    <div class="product-page-slider">
+
+                                        <% if (product.productImagesUrl && product.productImagesUrl.length> 0) { %>
+
+                                            <% product.productImagesUrl.forEach((img)=> { %>
+                                                <div class="product-page-slide">
+                                                    <img src="<%= img %>" alt="<%= product.productName %>">
+                                                </div>
+                                                <% }) %>
+
+                                                    <% } else { %>
+
+                                                        <div class="product-page-no-image">
+                                                            <span></span>
+                                                        </div>
+
+                                                        <% } %>
+
+                                    </div>
+
+                                    <div class="slider-status">
+                                        <% if (product.productImagesUrl) { %>
+                                            <% product.productImagesUrl.forEach((_, i)=> { %>
+                                                <span class="dot <%= i === 0 ? 'active' : '' %>"></span>
+                                                <% }) %>
+                                                    <% } %>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="product-page-text-content">
+                                <h2 class="product-page-name">
+                                    <%= product.productName %>
+                                </h2>
+                                <p class="product-page-short-desc">
+                                    <%= product.productDescription %>
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <% }) %>
+                            <% } else { %>
+                                <div class="product-page-empty">No products found.</div>
+                                <% } %>
+            </div>
+        </div>
+
+        <!-- DELETE OVERLAY -->
+        <div id="deleteOverlay" class="delete-overlay">
+            <div class="loader-box">
+                <div class="spinner"></div>
+                <p id="deleteOverlayContent">Deleting Product . . .</p>
+            </div>
+        </div>
+
+        <!-- MODAL -->
+        <div class="dashboard-modal-ovelay addProductModal" id="dashboard-modal-ovelay">
+
+            <div class="btn">
+                <button id="closeModalBtn">X</button>
+            </div>
+
+            <!-- STATUS -->
+            <div class="upload-status upload-status-products">
+                <div class="upload-message-container" id="upload-message-container">
+                    <p id="upload-message"></p>
+                </div>
+            </div>
+
+            <div class="modal-card uploadProductCard">
+                <h1>Upload &nbsp;Product</h1>
+
+                <form id="uploadProduct">
+                    <label>Kindly Select 2 Images of Product</label>
+                    <input type="file" name="images" id="imageInput" accept="image/*" multiple required>
+
+                    <select name="category" id="">
+                        <option value="functional-test-fixtures">Functional Test Fixture</option>
+                        <option value="ict-fixtures">ICT Fixture</option>
+                        <option value="automatic-test-fixtures">Automatic Test Fixture</option>
+                        <option value="customized-test-solutions">Customized Test Solution & Enclousures</option>
+                        <option value="panels">Panels</option>
+                    </select>
+
+                    <input type="text" name="productName" placeholder="Product name" required>
+                    <input type="text" name="productDescription" placeholder="Prouct description" required>
+                    <button type="submit" id="uploadBtn">Upload Product</button>
+                </form>
+
+            </div>
+        </div>
+
+        <script src="/scripts/adminMain.js"></script>
+        <script src="/scripts/adminProducts.js"></script>
+</body>
+
+</html>

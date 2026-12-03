@@ -1,0 +1,139 @@
+<!-- PORTFOLIO : https://www.ankith.dev -->
+<!-- MADE WITH 💖 ANKITH ( https://www.instagram.com/itz.ankith.sharma ) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/x-icon" href="/Images/logo.png">
+    <link rel="shortcut icon" href="/Images/logo.png" type="image/x-icon">
+
+    <title>Fixtures - Emechanicz | Studio | Fixtures</title>
+
+    <!-- GOOGLE SEARCH ROBOTS  -->
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="robots" content="noarchive">
+    <meta name="google" content="nositelinkssearchbox">
+    <meta name="google" content="notranslate">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="robots" content="max-snippet:-1">
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+    <%- include('partials/navbar') %>
+
+        <!-- BREADCRUM -->
+        <section class="bread-crum-section">
+            <div class="bread-crum-content">
+                <h1>Fixtures</h1>
+                <nav class="breadcrumb-links">
+                    <a href="/">HOME</a>
+                    <span>
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 17L17 7M17 7H8M17 7V16" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                        </svg>
+                    </span>
+                    <a href="/about">PRODUCTS FIXTURES</a>
+                </nav>
+            </div>
+        </section>
+
+
+
+        <!-- MAIN -->
+        <br>
+        <div class="studio-container">
+            <header class="studio-header">
+                <h1></h1>
+                <div class="filter-container">
+                    <select id="industryFilter" class="modern-select">
+                        <option value="all">All Industry Fixtures</option>
+                        <option value="aerospace">Aerospace</option>
+                        <option value="automotive">Automotive</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="engineering-services">Engineering Services</option>
+                        <option value="energy-utilities">Energy & Utility</option>
+                        <option value="defence-security">Defence & Security</option>
+                        <option value="industrial-automation">Industrial Automation</option>
+                        <option value="transportation">Transportation</option>
+                        <option value="telecomunication">Telecomuniation</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="fixture-grid">
+                <% fixtures.forEach(fixture=> { %>
+                    <div class="glass-card"
+                        data-industry="<%= (fixture.industryType) ? fixture.industryType.toLowerCase() : 'uncategorized' %>">
+                        <div class="card-inner">
+                            <div class="card-top">
+                                <div class="visual-badge">
+                                    <div class="pdf-blob">PDF</div>
+                                </div>
+
+                                <span class="industry-chip">
+                                    <%= fixture.industryType || 'General' %>
+                                </span>
+                            </div>
+
+                            <div class="card-main">
+                                <h3 class="fixture-name">
+                                    <%= fixture.fixtureTitle %>
+                                </h3>
+                                <p class="fixture-desc">
+                                    <%= fixture.fixtureDescription %>
+                                </p>
+                            </div>
+
+                            <div class="card-footer">
+                                <a href="<%= fixture.fixtureURL %>" target="_blank" class="glass-btn">
+                                    <span>View Fixture</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+            </div>
+        </div>
+
+
+        <%- include('partials/footer') %>
+
+
+            <!-- SCRIPTS -->
+            <script src="/scripts/main.js"></script>
+            <script src="/scripts/adminMain.js"></script>
+
+            <script>
+                document.addEventListener("DOMContentLoaded", () => {
+                    const industryFilter = document.getElementById('industryFilter');
+                    const cards = document.querySelectorAll('.glass-card');
+
+                    // Modern Filter Logic
+                    industryFilter.addEventListener('change', (e) => {
+                        const selectedValue = e.target.value.toLowerCase();
+
+                        cards.forEach(card => {
+                            const cardIndustry = card.getAttribute('data-industry');
+
+                            if (selectedValue === 'all' || cardIndustry === selectedValue) {
+                                card.style.display = 'block';
+                                card.style.animation = 'fadeIn 0.5s ease forwards';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        });
+                    });
+                });
+            </script>
+
+</body>
+
+</html>

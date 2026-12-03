@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emechanicz | Dashboard | Gallery</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body class="admin-page">
+
+    <!-- NAVBAR -->
+    <%- include('../partials/admin/navbar') %>
+
+
+        <!-- MAIN -->
+        <div class="add-image-container">
+            <div class="row-1">
+                <div class="head-col">
+                    <h1>
+                        <%= images.length %>
+                    </h1>
+                    <p>Total Images</p>
+                </div>
+                <div class="head-col">
+                    <button id="addImageBtn">Add Image</button>
+                </div>
+            </div>
+
+            <!-- RENDER IMAGES UPLOADED -->
+            <div class="admin-row-2 row-2">
+                <%- include('../partials/gallery', { images: images}) %>
+            </div>
+        </div>
+
+        <!-- MODAL -->
+        <div class="dashboard-modal-ovelay" id="dashboard-modal-ovelay">
+
+            <div class="btn">
+                <button id="closeModalBtn">X</button>
+            </div>
+
+            <!-- STATUS -->
+            <div class="upload-status">
+                <div class="upload-message-container" id="upload-message-container">
+                    <p id="upload-message"></p>
+                </div>
+            </div>
+
+            <div class="modal-card">
+                <h1>Upload &nbsp;Image&nbsp; to&nbsp; Gallery</h1>
+
+                <form id="uploadImage">
+                    <input type="file" name="images" id="imageInput" accept="image/*" required>
+                    <input type="text" name="imageTitle" placeholder="Image title" required>
+                    <input type="text" name="imageDescription" placeholder="Image description" required>
+                    <button type="submit" id="uploadBtn">Upload Image</button>
+                </form>
+
+            </div>
+        </div>
+
+        <script src="/scripts/adminMain.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<section class="contact-page">
+    <div class="contact-container">
+        <div class="contact-info">
+            <span class="badge">Get in Touch</span>
+            <h1>Let's build your perfect test solution.</h1>
+            <p class="subtitle">Whether you have a new project, need a quick quote, or have questions our team
+                is ready
+                to help.</p>
+
+            <div class="fixture-image-container">
+                <img src="/Images/contact-section-image.png" alt="Industrial Fixture">
+            </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+            <!-- Contact Form -->
+            <form class="inquiry-form" id="inquiryForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Name" name="customerName" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Company name" name="company" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email address" name="email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Phone number" name="phoneNumber">
+                </div>
+                <div class="form-group">
+                    <select required name="enquieryNature">
+                        <option value="" disabled selected>Subject / Nature of Inquiry</option>
+                        <option>Product Inquiry</option>
+                        <option>Service Request</option>
+                        <option>Quote Request</option>
+                        <option>Support</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Message / Requirements *" rows="5" required name="message"></textarea>
+                </div>
+                <button class="secondary-btn" type="submit">
+                    Send Message
+                    <span class="icon">
+                        <span class="icon-slide">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                </path>
+                            </svg>
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                </path>
+                            </svg>
+                        </span>
+                    </span>
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="contact-loading-overlay" id="contactLoadingOverlay" aria-hidden="true">
+        <div class="contact-spinner" aria-label="Sending message"></div>
+    </div>
+</section>

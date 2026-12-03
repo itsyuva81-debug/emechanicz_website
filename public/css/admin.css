@@ -1,0 +1,799 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend:wght@100..900&family=Syne:wght@400..800&display=swap');
+
+
+@font-face {
+    font-family: "ClashDisplay-Medium";
+    src: url('../fonts/clash-display-font/ClashDisplay-Medium.otf') format('opentype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+:root {
+    --font-lexend: "Lexend", sans-serif;
+    --font-syne: "Syne", sans-serif;
+    --font-inter: "Inter", sans-serif;
+    --font-clashDisplay-medium: "ClashDisplay-Medium";
+}
+
+*,
+*::before,
+*::after {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+.warning-container {
+    display: none;
+}
+
+.admin-container {
+    width: 100%;
+    height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -5em;
+
+}
+
+.admin-login {
+    width: 30%;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5em;
+}
+
+.admin-login img {
+    width: 70%;
+}
+
+.alert-container {
+    display: none;
+    width: 100%;
+    border-radius: 0.4em;
+    padding: 1em;
+    display: flex;
+    align-items: center;
+}
+
+.alert-container #alertContent {
+    display: none;
+    font-family: var(--font-lexend);
+    font-weight: 500;
+    font-size: 1em;
+    text-transform: uppercase;
+}
+
+.login-form form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.login-form form button {
+    font-family: var(--font-syne);
+    font-size: 1.2em;
+}
+
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+#passwordInput {
+    width: 100%;
+    padding-right: 2.2em;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 0.8em;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.2em;
+    height: 1.2em;
+    padding: 0;
+    color: #999;
+    transition: all 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+    color: #555;
+    transform: scale(1.1);
+}
+
+.password-toggle-btn svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 2;
+}
+
+.password-toggle-btn .eye-icon {
+    display: block;
+}
+
+.password-toggle-btn .eye-off-icon {
+    display: none;
+}
+
+.password-toggle-btn.active .eye-icon {
+    display: none;
+}
+
+.password-toggle-btn.active .eye-off-icon {
+    display: block;
+}
+
+
+/*  - - - - DASHBOARD NAVBAR - - - - */
+.admin-dashboard-nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 7%;
+    background-color: #fff;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(227, 228, 252, 0.5);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+
+.admin-dashboard-nav img {
+    width: 14%;
+}
+
+.dashboard-nav-links {
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5em;
+}
+
+.dashboard-nav-links a {
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: #000000;
+    font-weight: 600;
+    font-family: var(--font-syne);
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    position: relative;
+}
+
+.admin-row-2 {
+    width: 100%;
+}
+
+
+
+/* ADMIN DASHBOARD - GALLERY */
+.add-image-container {
+    width: 100%;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 7rem 6em 2rem 6em;
+}
+
+.upload-fixture-container {
+    width: 100%;
+    height: auto;
+}
+
+.row-1 {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem;
+}
+
+.fixture-row-1 {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4.4em 8.5em 3em 8.5em;
+    background-color: transparent;
+}
+
+.head-col h1 {
+    font-size: 2.5rem;
+    font-family: var(--font-inter);
+    font-weight: 800;
+    color: #111;
+    line-height: 1;
+}
+
+.head-col p {
+    font-family: var(--font-lexend);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #000000;
+    margin-top: 0.4rem;
+    text-transform: uppercase;
+}
+
+
+.row-1 button,
+.head-col button {
+    padding: 1rem 2rem;
+    background-color: #111;
+    color: #fff;
+    font-family: var(--font-syne);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+.dashboard-modal-ovelay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.upload-fixture-modal {
+    margin-top: 2em;
+}
+
+.modal-card {
+    margin-top: 1em;
+    width: 30%;
+    height: fit-content;
+    background: #fefefe;
+    background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239C92AC' fill-opacity='0.2' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+    border-radius: 0.4em;
+    padding: 2em;
+}
+
+.btn {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+#closeModalBtn {
+    position: absolute;
+    top: 20%;
+    right: 25%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    color: #fff;
+    font-family: var(--font-clashDisplay-medium);
+    border-radius: 50%;
+    width: 3em;
+    height: 3em;
+    border: 1px solid #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+
+form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.modal-card h1 {
+    font-family: var(--font-clashDisplay-medium);
+    font-size: 2em;
+    font-weight: 700;
+    color: #033254;
+    padding-bottom: 0.8em;
+}
+
+form input,
+button,
+select {
+    font-family: var(--font-lexend);
+    font-size: 1em;
+    padding: 0.8em;
+    border-radius: 0.4em;
+    border: 1px solid #717070;
+    color: #000;
+    background-color: transparent;
+}
+
+form label {
+    font-family: var(--font-lexend);
+    font-size: 1em;
+    font-weight: 500;
+    color: rgb(127, 5, 5);
+}
+
+input[type="file"] {
+    background-color: #ffffff;
+}
+
+input[type="file"]::file-selector-button {
+    background-color: #d9eaf7;
+    border: none;
+    padding: 0.4em 0.8em;
+    border-radius: 0.4em;
+    font-family: var(--font-lexend);
+    color: #000;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #000;
+    opacity: 0.5;
+}
+
+form button {
+    font-family: 1.1em;
+    font-family: var(--font-syne);
+    background-color: #000;
+    color: #fff;
+    font-weight: 700;
+    padding: 0.9em;
+    cursor: pointer;
+}
+
+
+
+/* UPLOAD IMAGE PARTIALS */
+.upload-status {
+    height: 4em;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.upload-message-container {
+    width: 30%;
+    height: 3.5em;
+    border-radius: 0.4em;
+    display: none;
+    align-items: center;
+    padding: 1.5em;
+}
+
+.upload-message-container p {
+    font-family: var(--font-lexend);
+    font-size: 1em;
+}
+
+
+
+
+/* Grid Layout */
+.gallery-container {
+    width: 100%;
+    padding: 1em 4em;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5em;
+    margin-top: 3em;
+    padding-bottom: 3em;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.4em;
+    border-radius: 0.4em;
+    border: 1px solid #2d577566;
+    background-color: #c8e5fb33;
+
+}
+
+.gallery-item img {
+    width: 90%;
+    height: 320px;
+    object-fit: contain;
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    filter: blur(1.5px);
+    transform: scale(1.05);
+}
+
+.image-overlay-info,
+.imageDeleteStatusOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    color: #02125c;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 1em;
+    text-align: left;
+    pointer-events: none;
+    backdrop-filter: blur(1.5px);
+    font-family: var(--font-lexend);
+    font-size: 1em;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+
+.gallery-item:hover .image-overlay-info {
+    opacity: 1;
+}
+
+/* Lightbox Modal */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(63, 63, 63, 0.8);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.lighboxImgContainer {
+    width: 50%;
+    height: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border-radius: 0.4em;
+}
+
+.lighboxImgContainer img {
+    width: 75%;
+}
+
+.close-btn {
+    position: absolute;
+    top: 0.5em;
+    right: 2em;
+    color: #fff;
+    font-family: var(--font-syne);
+    font-weight: 400;
+    font-size: 4em;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#caption {
+    font-family: var(--font-lexend);
+    font-size: 1.1em;
+    text-transform: capitalize;
+    padding-top: 1.2em;
+    letter-spacing: 0.5px;
+    color: #fff;
+    font-weight: 400;
+}
+
+.admin-action-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    background: #ff4747;
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-lexend);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+
+.gallery-item:hover .admin-action-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.admin-action-btn:hover {
+    background: #f46c6c;
+}
+
+.delete-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(63, 63, 63, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-box {
+    text-align: center;
+    color: white;
+    font-family: var(--font-lexend);
+}
+
+.loader-box p {
+    padding-top: 1em;
+    font-family: var(--font-syne);
+    font-size: 1.5em;
+    font-weight: 500;
+    letter-spacing: 0.5xp;
+}
+
+/* spinner */
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 8px solid #fff;
+    border-top: 8px solid #ff4747;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* ADMIN PRODUCTS */
+.addProductModal {
+    margin-top: 0;
+    padding: 1.5rem;
+}
+
+.addProductModal .upload-status {
+    position: static;
+    width: min(520px, 100%);
+    height: 3.5rem;
+    margin-bottom: 1rem;
+    z-index: 100;
+}
+
+.addProductModal .upload-message-container {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+}
+
+.uploadProductCard {
+    width: min(520px, 100%);
+    max-height: calc(100vh - 3rem);
+    max-height: calc(100dvh - 3rem);
+    margin-top: 0;
+    padding: 1.5rem;
+}
+
+.uploadProductCard h1 {
+    font-size: 1.7em;
+    padding-bottom: 0.6em;
+}
+
+.uploadProductCard form {
+    gap: 0.75em;
+}
+
+.uploadProductCard form input,
+.uploadProductCard form select,
+.uploadProductCard form button {
+    padding: 0.7em;
+}
+
+
+
+
+
+
+
+
+
+
+/* ADMIN PRODUCTS GRID */
+.admin-products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 0 4rem;
+    width: 100%;
+}
+
+@media (max-width: 1200px) {
+    .admin-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-products-grid {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+}
+
+/* ADMIN PRODUCT CARD */
+.admin-product-header {
+    margin-top: -5em;
+}
+
+
+.admin-product-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.admin-product-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(213, 212, 212, 0.2);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 1.5rem;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 0.4rem;
+    transition: opacity 0.3s ease;
+}
+
+.admin-product-card:hover .admin-product-overlay {
+    opacity: 1;
+}
+
+.admin-delete-btn {
+    pointer-events: auto;
+    background: #ff4747;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.4rem;
+    font-family: var(--font-lexend);
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.product-filter-row {
+    padding-top: 0 !important;
+    padding-bottom: 2rem !important;
+}
+
+.product-filter-row .head-col {
+    width: 40%;
+}
+
+
+
+
+
+/* UTILITY */
+.admin-fixture-grid {
+    padding: 0 2em;
+}
+
+.upload-status-products {
+    margin-top: 2em;
+}
+
+@media (max-width: 768px) {
+    .admin-login {
+        display: none;
+    }
+
+    .warning-container {
+        position: absolute;
+        width: 100%;
+        height: 60vh;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+        padding: 1.5em;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .warning-container h1 {
+        font-family: var(--font-lexend);
+        font-size: 1.3em;
+        font-weight: 700;
+    }
+
+    .warning-container p {
+        font-family: var(--font-lexend);
+        text-align: justify;
+    }
+
+    .gallery-container {
+        padding: 0em;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: 2fr;
+        gap: 1.5em;
+        margin-top: 2em;
+        padding-bottom: 3em;
+    }
+
+    .lighboxImgContainer {
+        width: 95%;
+        height: auto;
+        padding: 0.8em;
+    }
+
+    .lighboxImgContainer img {
+        width: 100%;
+    }
+
+    .close-btn {
+        display: none;
+    }
+
+}
